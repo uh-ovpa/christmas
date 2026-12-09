@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mele Kalikimaka Feud</title>
+<title>Family Feud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One:wght@600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: festive island game night, loud on the board, calm on the controls
+/* VOICE: festive office game night, loud on the board, calm on the controls
    IDEA: a lit-up game show board set on a Waikīkī beach at Christmas dusk
    PICTURE: the board itself, green tiles on Mānoa green, palm strung with Christmas lights above
    COLOUR and TYPE: Mānoa green #024731 and gold #ffc845 (safe for red-green colour blindness), white; Outfit + Atkinson Hyperlegible Next (built for low vision)
@@ -12,8 +12,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef5f0,#01170e);--panel:light-dark(#ffffff,#05281b);--ink:light-dark(#05281b,#e9f4ee);--mute:light-dark(#3d5a4c,#b4d3c3);--sea:#024731;--gold:#ffc845;--gink:#012a1c;--focus:light-dark(#024731,#ffc845);--edge:light-dark(#5f7f70,#6fa58a);--leaf:#1d8a57;--line:light-dark(#cfe2d7,#11452f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter","Inter",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.disp{font-family:"Alfa Slab One",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 16px;font-weight:800}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.slot:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <g id="bulbs"></g>
  <circle cx="352" cy="50" r="7" fill="#ffd84d"/>
 </svg>
-<div class="wrap"><div><h1>Mele Kalikimaka Feud</h1><p>Christmas in Hawaiʻi survey board. Share your screen, pick a set and click the tiles to reveal answers.</p></div></div>
+<div class="wrap"><div><h1>Family Feud</h1><p>Christmas edition. Pick your questions in the Question Bank, then play from Main Game.</p></div></div>
 </header>
 
 <nav class="wrap tabs" id="tabs" aria-label="Question sets"></nav>
@@ -136,6 +136,36 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </section>
 
 <style>
+.bank{display:none;padding-bottom:24px}.bank.on{display:block}
+.bank h3{margin:22px 0 8px;font-size:22px}
+.lineup{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+.lineup th,.lineup td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.lineup th{background:var(--sea);color:#fff}
+.lineup td.sl{font-weight:800;white-space:nowrap}
+.lineup td.none{color:var(--mute);font-style:italic}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:10px;align-items:center;padding:10px 12px;background:var(--panel);border:2px solid var(--line);border-radius:12px;margin-bottom:8px}
+.brow.used{border-color:var(--sea);border-width:3px}
+.brow small{display:block;color:var(--mute);font-size:14px}
+.brow select,.bank textarea{min-height:44px;border:2px solid var(--edge);border-radius:10px;padding:6px 8px;background:var(--bg);font-size:16px;width:100%}
+.fmpick{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0}
+.fmpick label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:800}
+.fmpick input{width:22px;height:22px}
+@media(max-width:600px){.brow{grid-template-columns:1fr}}
+</style>
+<section class="wrap bank" id="bank" aria-label="Question bank">
+ <h2 style="margin:6px 0 4px;font-size:32px">Question bank</h2>
+ <p style="margin:0 0 10px;color:var(--mute)">Pick the 10 questions for the game: 7 rounds, 2 backups and 1 tiebreaker. Use the dropdown next to any question below. Picks are saved in this browser, so make them on the laptop that runs the game, or use Move picks to another computer.</p>
+ <table class="lineup" id="lineup"><thead><tr><th>Slot</th><th>Question</th><th></th></tr></thead><tbody></tbody></table>
+ <div class="fmpick" id="fmpick"><b>Fast Money set:</b></div>
+ <div class="ctrl"><button class="b-ghost" id="bkClear">Clear all picks</button><button class="b-ghost" id="bkCopy">Copy picks</button><span class="msg" id="bkmsg"></span></div>
+ <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Move picks to another computer</summary>
+  <p style="color:var(--mute);margin:6px 0">Click Copy picks on this computer, then paste the text here on the party laptop and click Apply.</p>
+  <textarea id="bkTxt" rows="4" aria-label="Paste picks here"></textarea>
+  <div class="ctrl" style="margin-top:8px"><button class="b-gold" id="bkApply">Apply picks</button></div></details>
+ <div id="banklist"></div>
+</section>
+
+<style>
 .ed{display:none;padding-bottom:24px}.ed.on{display:block}
 .ed textarea{width:100%;min-height:420px;border:2px solid var(--edge);border-radius:14px;padding:12px;background:var(--panel);font:16px/1.5 ui-monospace,Menlo,Consolas,monospace}
 .ed .ctrl{margin-top:10px}.msg{color:var(--leaf);font-weight:800}
@@ -153,38 +183,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <script>
 {
 const DEF={
-"Island Christmas":`Name something Santa wears in Hawaiʻi instead of his red suit.
-Aloha shirt|34
-Board shorts|22
-Slippers|16
-A lei|14
-Sunglasses|8
-Sunscreen|4
-
-Name how Santa gets around the islands.
-Outrigger canoe|28
-Surfboard|24
-Dolphins|18
-TheBus|12
-Moped|10
-Jeep|6
-
-Name something you'd hang on a Christmas tree in Hawaiʻi.
-Shell ornaments|26
-Mini leis|22
-Pineapple ornaments|18
-Lights|16
-Hula girl ornament|10
-Spam musubi ornament|4
-
-Name something people use as a Christmas tree in Hawaiʻi.
-Norfolk pine|34
-Palm tree|22
-Artificial tree|20
-Shipped-in fir|12
-Lighted surfboard|8
-
-Name a place on Oʻahu to see Christmas lights.
+"Christmas Classics":`Name a place on Oʻahu to see Christmas lights.
 Honolulu Hale|40
 Ala Moana Center|20
 Waikīkī|15
@@ -192,13 +191,13 @@ Your neighborhood|12
 Kāhala Mall|7
 Aloha Tower|5
 
-Name something you'd find in a Christmas stocking in Hawaiʻi.
-Crack seed|26
-Li hing mui candy|20
-Slippers|16
-Macadamia nuts|14
-Sunscreen|10
-Mochi|8
+Name a Christmas song everyone knows the words to.
+Jingle Bells|32
+Rudolph the Red-Nosed Reindeer|18
+All I Want for Christmas Is You|16
+Frosty the Snowman|12
+Feliz Navidad|12
+Silent Night|8
 
 Name something people do on Christmas Day in Hawaiʻi that they couldn't do in the snow.
 Go to the beach|36
@@ -208,90 +207,129 @@ Hike|10
 Swim|8
 Wear shorts|6
 
-Name something you'd see in a Christmas parade in Hawaiʻi.
-Hula dancers|28
-Marching bands|24
-Santa on a fire truck|18
-Floats|14
-Classic cars|10
-Taiko drummers|4
+Name something that goes wrong when you put up Christmas lights.
+They're tangled|32
+Half the strand is out|26
+Not enough lights|14
+Falling off the ladder|12
+A blown fuse|10
+Can't reach the outlet|6
 
-Name something tourists complain about at Christmas in Hawaiʻi.
-Traffic|28
-Prices|24
-Crowds|20
-Rain|12
-No snow|10
-Sunburn|6
+Name something Aunty brings to every family party.
+Way too much food|28
+Mac salad|24
+Ziploc bags for leftovers|16
+Dessert|14
+A rice cooker|10
+Folding chairs|8
 
-Name something locals do to make it feel like a "real" Christmas.
-Blast the AC|30
-Wear a sweater anyway|24
-Fake snow|18
-Christmas movies|14
-Hot cocoa|10`,
-"Office party":`Name a local snack at the office holiday party.
-Arare / mochi crunch|30
-Furikake Chex mix|24
-Shortbread cookies|16
-Manapua|14
-Malasadas|10
-Andagi|6
+Name something people lie about at holiday dinner.
+Loving the gift|30
+Liking the food|22
+Work is going great|18
+Being "full"|12
+Being done shopping|10
+Their age|8
 
-Name a gift that shows up at an office white elephant in Hawaiʻi.
-Mac nut chocolates|28
-Spam gift set|20
-Kona coffee|18
-Ukulele|12
-Aloha shirt|10
-Tumbler|8
+Name something Santa does on December 26th.
+Sleeps for a week|36
+Takes a vacation|22
+Goes on a diet|16
+Rests the reindeer|12
+Reads the complaints|8
+Fires an elf|6
 
-Name what people wear to the office holiday party in Hawaiʻi.
-Christmas aloha shirt|40
-Muʻumuʻu|22
-Santa hat|14
-Red dress|10
-Slippers|8
-Ugly Christmas sweater|4
+Name a gift you'd be disappointed to get from your spouse.
+Vacuum cleaner|30
+Socks|22
+Gym membership|18
+Bathroom scale|12
+Fruitcake|10
+Nothing at all|8
 
-Name a reason someone is late to the holiday party.
-Traffic on the H-1|34
+Name something you'd hate to find in your Christmas stocking.
+Coal|44
+Socks|18
+A bill|14
+A cockroach|10
+A toothbrush|8
+Nothing|6
+
+Name something people mail to family on the mainland for Christmas.
+Macadamia nuts|30
+Kona coffee|22
+Chocolates|18
+Christmas card with photos|14
+Li hing candies|10
+Spam|6`,
+"Holiday Food":`Name a holiday dessert at a local party.
+Coco Puffs|30
+Butter mochi|26
+Malasadas|18
+Layered Jell-O|12
+Custard pie|8
+Pumpkin crunch|4
+
+Name a main dish at a local Christmas dinner.
+Prime rib|22
+Ham|20
+Turkey|18
+Sushi|14
+Kalbi|14
+Poke|10
+
+Name a reason you'd unbutton your pants.
+Ate too much|52
+Christmas dinner|20
+All-you-can-eat buffet|14
+Sitting down|8
+Bathroom|6
+
+Name something you'd find at a sad office potluck.
+Store-bought cookies|30
+Just chips|24
+Only napkins and plates|18
+A veggie tray nobody touches|14
+A mystery casserole|8
+A bag of ice|6
+
+Name something people eat too much of over the holidays.
+Cookies|30
+Candy|22
+Ham|14
+Pie|14
+Leftovers|12
+Chocolate|8
+
+Name a holiday food that nobody actually eats.
+Fruitcake|50
+Candy canes|16
+Mixed nuts|12
+Ribbon candy|10
+Gift basket sausage|8
+
+Name something Grandma always says at holiday dinner.
+"Eat more!"|34
+"Take some home!"|22
+"When are you getting married?"|18
+"You've gotten so big!"|12
+"Where's your jacket?"|8
+"In my day..."|6
+
+Name something you need to make a gingerbread house.
+Icing|34
+Gingerbread|26
+Candy|18
+Gumdrops|10
+Patience|8
+Graham crackers|4`,
+"Office Party":`Name a reason someone is late to the holiday party.
+Stuck at work|34
 Couldn't find parking|22
-Rain|14
+Traffic|14
 Picking up food|14
 Kids|10
 Got lost|4
-
-Name something people take home from the office potluck.
-A plate of leftovers|38
-Someone else's container|20
-Dessert|16
-Their empty dish|14
-A raffle prize|8
-
-Name a game played at a local office party.
-Bingo|32
-White elephant|26
-Raffle|18
-Karaoke|12
-Trivia|8
-Musical chairs|4
-
-Name something people do on the last workday before the holidays.
-Leave early|34
-Clean out their inbox|22
-Potluck|18
-Set the out-of-office|14
-Exchange gifts|8
-Nap|4
-
-Name a holiday dessert at a local party.
-Haupia|30
-Butter mochi|26
-Chocolate haupia pie|18
-Cookies|12
-Lilikoʻi bars|8
-Fruitcake|4
 
 Name a way the office gets decorated for Christmas.
 Lights|30
@@ -301,127 +339,277 @@ Poinsettias|14
 Paper snowflakes|10
 Shell ornaments|4
 
-Name something coworkers talk about at the holiday party.
-Vacation plans|30
-The food|26
-Traffic|14
-The weather|12
-Work|10
-Family|8`,
-"ʻOhana Christmas":`Name a main dish at a local Christmas dinner.
-Prime rib|22
-Ham|20
-Turkey|18
-Sushi|14
-Kalbi|14
-Poke|10
+Name something you'd see at the office party that you'd never see at work.
+Your boss dancing|32
+Karaoke|22
+Ugly sweaters|16
+Coworkers' families|12
+Everyone actually smiling|10
+Food that's actually good|8
 
-Name something Aunty brings to every family party.
-Mac salad|30
-Way too much food|24
-Dessert|18
-A rice cooker|14
-Folding chairs|8
-The latest gossip|6
+Name a white elephant gift that gets stolen the most.
+Gift card|36
+Bluetooth speaker|18
+Coffee|16
+Tumbler|12
+Blanket|10
+Candles|8
 
-Name something kids leave out for Santa in Hawaiʻi.
-Cookies|34
-Milk|22
-Malasadas|14
-Spam musubi|12
-POG|10
-Carrots for reindeer|4
+Name something you'd hate to get in a white elephant exchange.
+A regift|26
+Fruitcake|20
+A gag gift|16
+A weird-smelling candle|14
+An empty gift card|14
+Socks|10
 
-Name something families do at the beach on Christmas.
-Swim|30
-Surf|22
-Barbecue|18
-Nap|14
-Family photos|10
-Fish|6
+Name something that happens at every office holiday party.
+Way too much food|26
+Someone gives a speech|20
+Group photo|18
+Someone leaves early|16
+Bad karaoke|12
+Someone wears a Santa hat|8
 
-Name where locals shop for last-minute Christmas gifts.
-Ala Moana|32
-Longs Drugs|22
-Costco|18
-Don Quijote|12
-ABC Store|10
-Target|6
+Name something people do on the last workday before the holidays.
+Leave early|34
+Clean out their inbox|22
+Potluck|18
+Set the out-of-office|14
+Exchange gifts|8
+Nap|4
 
-Name something families do on Christmas Eve.
-Open one present|30
-Church|22
-Watch a Christmas movie|18
-Wrap gifts last minute|14
-Drive around to see lights|10
-Party|6
+Name an excuse for missing the office holiday party.
+Sick|34
+Family thing|22
+Already had plans|16
+Too much work|10
+Car trouble|10
+"Forgot"|8
 
-Name a gift every local kid has gotten for Christmas.
-Slippers|26
-Boogie board|22
-Ukulele|16
-Aloha shirt|14
-Video game|12
-Bike|8
+Name something people secretly do during a Zoom meeting.
+Check their phone|36
+Shop online|22
+Respond to email|16
+Leave their computer|12
+Snack|8
+Sleep|6
 
-Name a reason the family Christmas photo takes forever.
-Someone blinks|30
-Kids won't sit still|26
-Wind in your hair|14
-The dog runs off|12
-Uncle is late|10
-Sun in your eyes|6
+Name something people take home from the office potluck.
+A plate of leftovers|38
+Someone else's container|20
+Dessert|16
+Their empty dish|14
+A raffle prize|8`,
 
-Name a way to stay cool on Christmas in Hawaiʻi.
-Shave ice|34
-Air conditioning|24
-Go to the beach|18
-A fan|12
-A cold drink|8
-Shorts|4
+"Hawaiʻi Trivia":`Name a UH president, past or present.
+Wendy Hensel|30
+David Lassner|26
+Evan Dobelle|14
+M.R.C. Greenwood|12
+David McClain|10
+Kenneth Mortimer|8
 
-Name something people mail to family on the mainland for Christmas.
-Macadamia nuts|30
-Kona coffee|22
-Chocolates|18
-Christmas card with photos|14
-Li hing mui|10
-Spam|6`,
-"Fast Money 1":`Name a Hawaiian island.
-Oʻahu|38
-Maui|26
-Big Island|16
-Kauaʻi|12
-Molokaʻi|4
-Lānaʻi|4
+Name a Hawaiian monarch.
+Kamehameha I|30
+Liliʻuokalani|26
+Kalākaua|18
+Kamehameha III|10
+Lunalilo|8
+Kamehameha IV|8
 
-Name something you put on shave ice.
+Name one of the main Hawaiian islands besides Oʻahu, Maui and the Big Island.
+Kauaʻi|30
+Molokaʻi|22
+Lānaʻi|20
+Niʻihau|16
+Kahoʻolawe|12
+
+Name an official Hawaiʻi state symbol.
+Nēnē (state bird)|26
+Yellow hibiscus (state flower)|22
+Humuhumunukunukuāpuaʻa (state fish)|20
+Kukui (state tree)|12
+Humpback whale (marine mammal)|10
+Monk seal (land mammal)|10
+
+Name a volcano in Hawaiʻi.
+Kīlauea|30
+Mauna Loa|22
+Haleakalā|18
+Mauna Kea|14
+Hualālai|8
+Diamond Head (Lēʻahi)|8
+
+Name a governor of Hawaiʻi, past or present.
+Josh Green|28
+David Ige|22
+Linda Lingle|16
+Neil Abercrombie|14
+Ben Cayetano|10
+George Ariyoshi|10
+
+Name a direction locals give instead of north, south, east or west.
+Mauka|32
+Makai|30
+ʻEwa|18
+Diamond Head|14
+Koko Head|6
+
+Name a famous person born in Hawaiʻi.
+Barack Obama|34
+Bruno Mars|22
+Jason Momoa|14
+Nicole Kidman|10
+Bette Midler|10
+Tia Carrere|10
+
+Name a famous surfer from Hawaiʻi.
+Duke Kahanamoku|40
+Carissa Moore|24
+Eddie Aikau|16
+John John Florence|10
+Bethany Hamilton|10
+
+Name a historic site on Oʻahu.
+ʻIolani Palace|30
+Pearl Harbor / USS Arizona|24
+Aloha Tower|14
+Bishop Museum|12
+Diamond Head|10
+Royal Hawaiian Hotel|10`,
+
+"Just for Fun":`Name something you might accidentally drop in the toilet.
+Phone|42
+Keys|21
+Toilet paper roll|15
+Toothbrush|12
+Glasses|6
+
+Name an excuse people give for being late to work.
+Traffic / car trouble|48
+Overslept / alarm didn't go off|26
+Sick / doctor's appointment|14
+Kids / family emergency|8
+Weather|4
+
+Name something a dog does that would be weird if a human did it.
+Sniff someone's butt|45
+Bark at the mailman|22
+Lick themselves|16
+Pee on a tree|11
+Fetch a ball with their mouth|6
+
+Name something people lie about on their resume.
+Work experience / job titles|38
+Skills (Excel, languages)|29
+Education / GPA|18
+Reasons for leaving a past job|9
+Volunteer work|6
+
+Name a place where you definitely shouldn't fall asleep.
+Behind the wheel|46
+At work / in a meeting|24
+Church|14
+On a first date|9
+On the toilet|7
+
+Name something people pretend to understand when they really don't.
+Taxes / finance / crypto|35
+Wine tasting|24
+Modern art|18
+Terms and conditions|14
+Car engines|9
+
+Name a food that's almost impossible to eat gracefully on a first date.
+Spaghetti / noodles|39
+Ribs / chicken wings|28
+Tacos / burritos|16
+Corn on the cob|11
+Salad|6
+
+Name something you buy so you don't look suspicious leaving a store empty-handed.
+Gum / mints|43
+Candy bar|24
+Soda / water|17
+Chips / snack|10
+Lip balm|6
+
+Name something that gets harder to do the older you get.
+Get up off the floor|37
+Stay up past midnight|26
+Recover from a late night|18
+Remember names|12
+Lose weight|7
+
+Name something people yell at their TV.
+Referees / sports players|47
+Horror movie characters|25
+Game show contestants|14
+Politicians / the news|9
+Reality TV stars|5
+
+Name something a cockroach does that makes you scream.
+Flies|50
+Runs toward you|24
+Shows up at night|10
+Crawls on you|10
+Hides when you look|6
+
+Name a reason you'd pretend you didn't see someone at the store.
+Don't feel like talking|38
+You look like a mess|24
+You owe them money|14
+It's your ex|10
+It's a coworker|8
+You're in a hurry|6
+
+Name something you'd hate to find in your bed.
+A cockroach|36
+A spider|24
+Crumbs|14
+A centipede|12
+Wet towel|8
+The dog|6`,
+
+"Fast Money 1":`Name something you put on rice.
+Shoyu|32
+Furikake|26
+Spam|16
+Egg|12
+Gravy|8
+Butter|6
+
+Name an add-on you can order for your shave ice.
 Ice cream|30
 Azuki beans|24
 Mochi balls|18
 Li hing powder|14
 Condensed milk|14
 
-Name something red at Christmas.
-Santa's suit|34
-Poinsettia|22
-Rudolph's nose|18
-Bows|14
-Candy cane|12
+Name a popular Christmas movie.
+Home Alone|30
+Elf|26
+The Grinch|18
+A Christmas Story|10
+The Polar Express|8
+It's a Wonderful Life|8
 
-Name a flower used in a lei.
-Plumeria|40
-Orchid|26
-Pīkake|14
-Tuberose|10
-Carnation|10
+Name one of Santa's reindeer.
+Rudolph|40
+Dasher|16
+Prancer|14
+Comet|12
+Blitzen|10
+Vixen|8
 
-Name something you wrap.
-Presents|50
-Leftovers|20
-Burritos|12
-A sprained ankle|10
-Spam musubi|8`,
+Name something you order at Zippy's.
+Chili|36
+Zip Pac|24
+Saimin|14
+Napples|12
+Fried chicken|8
+Loco moco|6`,
 "Fast Money 2":`Name a holiday drink.
 Eggnog|36
 Hot cocoa|26
@@ -456,7 +644,7 @@ Musubi|24
 Beach mat|20
 Sunscreen|14
 Ukulele|12`};
-const KEY='meleFeud.v1';
+const KEY='familyFeud.final1';
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let saved=store.get(KEY)||{};
 const texts=Object.assign({},DEF,saved.texts||{});
@@ -464,28 +652,39 @@ const parse=t=>t.trim().split(/\n\s*\n/).map(b=>{const L=b.split('\n').map(s=>s.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const say=m=>{const l=$('live');l.textContent='';setTimeout(()=>l.textContent=m,40)};
-const BOARD_SETS=['Island Christmas','Office party','ʻOhana Christmas','Mix of all'];
-const st={view:saved.view||'Island Christmas',qi:0,open:[],strikes:0,mult:1,ctl:-1,banked:false,teams:saved.teams||[{n:'Team Poinsettia',s:0},{n:'Team Plumeria',s:0}]};
-const persist=()=>store.set(KEY,{texts:saved.texts||{},view:st.view,teams:st.teams});
-function qs(){if(st.view==='Mix of all'){const s=BOARD_SETS.slice(0,3).map(k=>parse(texts[k]));const out=[];for(let i=0;i<10;i++)s.forEach(x=>x[i]&&out.push(x[i]));return out}return parse(texts[st.view])}
+const THEMES=['Christmas Classics','Holiday Food','Office Party','Hawaiʻi Trivia','Just for Fun'];
+const PLAY=['Main Game','Backups','Tiebreaker'];
+const VIEWS=[...PLAY,'Fast Money','Question Bank','Edit questions'];
+const SLOTS=[...[1,2,3,4,5,6,7].map(n=>({k:'m'+(n-1),l:'Round '+n+(n<5?' (single)':n<7?' (double)':' (triple)')})),{k:'b0',l:'Backup 1'},{k:'b1',l:'Backup 2'},{k:'t0',l:'Tiebreaker'}];
+const MULT=[1,1,1,1,2,2,3];
+const DEFAULT_PICKS={m0:'Name a reason someone is late to the holiday party.',m1:'Name a holiday dessert at a local party.',m2:'Name something a cockroach does that makes you scream.',m3:'Name something you might accidentally drop in the toilet.',m4:'Name something people secretly do during a Zoom meeting.',m5:'Name a UH president, past or present.',m6:"Name something a dog does that would be weird if a human did it.",b0:'Name something people mail to family on the mainland for Christmas.',b1:'Name an official Hawaiʻi state symbol.',t0:'Name something Aunty brings to every family party.'};
+let picks=Object.assign({},saved.picks||DEFAULT_PICKS);let fmSet=saved.fmSet||'Fast Money 1';
+const fmKey=()=>fmSet;
+const findQ=t=>{if(!t)return null;for(const k of THEMES){const q=parse(texts[k]).find(x=>x.q===t);if(q)return q}return null};
+const st={view:VIEWS.includes(saved.view)?saved.view:'Main Game',qi:0,open:[],strikes:0,mult:1,ctl:-1,banked:false,teams:saved.teams||[{n:'Team Green',s:0},{n:'Team Gold',s:0}]};
+const persist=()=>store.set(KEY,{texts:saved.texts||{},view:st.view,teams:st.teams,picks,fmSet});
+function qs(){const keys=st.view==='Main Game'?['m0','m1','m2','m3','m4','m5','m6']:st.view==='Backups'?['b0','b1']:['t0'];return keys.map(k=>findQ(picks[k]))}
 // sound
 let ac;const tone=(f,d,type='sine',v=.15)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);const t=ac.currentTime;g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}catch(e){}};
 const ding=()=>{tone(880,.25);setTimeout(()=>tone(1320,.35),110)};const buzz=()=>tone(110,.7,'sawtooth',.2);
 // bulbs on palm
 $('bulbs').innerHTML=[[300,70],[316,58],[334,74],[372,64],[392,78],[288,92],[404,44],[330,40],[366,34],[310,86]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${['#ffc845','#fff','#ffc845','#fff'][i%4]}"/>`).join('');
-function tabs(){$('tabs').innerHTML=[...BOARD_SETS,'Fast Money 1','Fast Money 2','Edit questions'].map(k=>`<button data-v="${esc(k)}" aria-pressed="${st.view===k}">${esc(k)}</button>`).join('')}
-function show(){const fm=st.view.startsWith('Fast'),ed=st.view==='Edit questions';$('game').style.display=fm||ed?'none':'';$('fm').classList.toggle('on',fm);$('ed').classList.toggle('on',ed);tabs();if(fm)renderFM();else if(ed)renderEd();else render()}
+function tabs(){$('tabs').innerHTML=VIEWS.map(k=>`<button data-v="${esc(k)}" aria-pressed="${st.view===k}">${esc(k)}</button>`).join('')}
+function show(){const fm=st.view==='Fast Money',ed=st.view==='Edit questions',bk=st.view==='Question Bank';$('game').style.display=fm||ed||bk?'none':'';$('fm').classList.toggle('on',fm);$('ed').classList.toggle('on',ed);$('bank').classList.toggle('on',bk);tabs();if(fm)renderFM();else if(ed)renderEd();else if(bk)renderBank();else render()}
 function rtotal(Q){return Q.a.reduce((s,a,i)=>s+(st.open[i]?a.p:0),0)}
-function render(){const L=qs();if(!L.length){$('qtext').textContent='No questions in this set yet. Add some under Edit questions.';$('slots').innerHTML='';return}st.qi=(st.qi+L.length)%L.length;const Q=L[st.qi];
- $('qnum').textContent=`Question ${st.qi+1} of ${L.length} · ${st.view}`;$('qtext').textContent=Q.q;
+function slotLabel(i,n){return st.view==='Main Game'?`Round ${i+1} of 7 · ${MULT[i]===1?'Single':MULT[i]===2?'Double':'Triple'} points`:st.view==='Backups'?`Backup ${i+1} of 2`:'Tiebreaker: one faceoff, higher answer wins'}
+function render(){const L=qs();st.qi=(st.qi+L.length)%L.length;const Q=L[st.qi];
+ $('qnum').textContent=slotLabel(st.qi,L.length);
+ if(!Q){$('qtext').textContent='No question picked for this slot yet. Choose one in the Question Bank tab.';$('slots').innerHTML='';$('rtot').textContent=0;renderTeams();return}
+ $('qtext').textContent=Q.q;
  $('slots').innerHTML=Array.from({length:6},(_,i)=>{const a=Q.a[i];if(!a)return`<div class="slot empty" aria-hidden="true"><div class="in"><div class="face front"><b></b></div></div></div>`;return`<button class="slot${st.open[i]?' open':''}" data-i="${i}" aria-label="Answer ${i+1}${st.open[i]?': '+esc(a.t):''}"><div class="in"><div class="face front"><b>${i+1}</b></div><div class="face back"><span>${esc(a.t)}</span><i>${a.p}</i></div></div></button>`}).join('');
  $('rtot').textContent=rtotal(Q)*st.mult;[...$('strikes').children].forEach((s,i)=>s.classList.toggle('on',i<st.strikes));$('strikes').setAttribute('aria-label',st.strikes?`${st.strikes} of 3 strikes`:'No strikes');
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.m===st.mult));renderTeams()}
 function renderTeams(){$('teams').innerHTML=st.teams.map((t,i)=>`<div class="team${st.ctl===i?' ctl':''}"><input data-t="${i}" value="${esc(t.n)}" aria-label="Team ${i+1} name"><span class="sc">${t.s}</span><div class="row"><button class="b-ghost" data-play="${i}">${st.ctl===i?'Playing':'Plays'}</button><button class="b-gold" data-award="${i}">Award round</button><button class="b-ghost" data-adj="${i}">−5</button></div></div>`).join('')}
 function reveal(i){const Q=qs()[st.qi];if(!Q||!Q.a[i]||st.open[i])return;st.open[i]=true;ding();render();say(`Number ${i+1}: ${Q.a[i].t}, ${Q.a[i].p} points. Round total ${rtotal(Q)*st.mult}.`)}
 function strike(){st.strikes=Math.min(3,st.strikes+1);buzz();const x=$('bigx');x.innerHTML='X'.repeat(st.strikes).split('').map(c=>`<span>${c}</span>`).join('');x.classList.remove('show');void x.offsetWidth;x.classList.add('show');render();say(st.strikes>=3?'Strike 3. The other team can steal.':`Strike ${st.strikes} of 3`)}
-function go(d){st.qi+=d;st.open=[];st.strikes=0;st.ctl=-1;st.banked=false;render();const Q=qs()[st.qi];if(Q)say(`Question ${st.qi+1}: ${Q.q}`)}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.view=b.dataset.v;st.qi=0;st.open=[];st.strikes=0;st.ctl=-1;persist();show()};
+function go(d){const n=qs().length;st.qi=((st.qi+d)%n+n)%n;if(st.view==='Main Game')st.mult=MULT[st.qi];st.open=[];st.strikes=0;st.ctl=-1;st.banked=false;render();const Q=qs()[st.qi];if(Q)say(`${slotLabel(st.qi)}. ${Q.q}`)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.view=b.dataset.v;st.qi=0;st.open=[];st.strikes=0;st.ctl=-1;st.banked=false;if(st.view==='Main Game')st.mult=1;persist();show()};
 $('slots').onclick=e=>{const b=e.target.closest('.slot[data-i]');if(b)reveal(+b.dataset.i)};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{st.mult=+c.dataset.m;render()});
 $('bStrike').onclick=strike;$('bNext').onclick=()=>go(1);$('bPrev').onclick=()=>go(-1);
@@ -497,24 +696,37 @@ $('teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
  if(d.play!=null){st.ctl=+d.play;renderTeams();say(st.teams[st.ctl].n+' is playing')}
  if(d.award!=null){const Q=qs()[st.qi];if(!Q||st.banked)return;st.teams[d.award].s+=rtotal(Q)*st.mult;st.banked=true;ding();persist();renderTeams();say(`${st.teams[d.award].n} wins the round. Score ${st.teams[d.award].s}.`)}
  if(d.adj!=null){st.teams[d.adj].s=Math.max(0,st.teams[d.adj].s-5);persist();renderTeams()}};
-document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||st.view.startsWith('Fast')||st.view==='Edit questions'||e.ctrlKey||e.metaKey||e.altKey||!$('game').contains(document.activeElement))return;const k=e.key.toLowerCase();
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!PLAY.includes(st.view)||e.ctrlKey||e.metaKey||e.altKey||!$('game').contains(document.activeElement))return;const k=e.key.toLowerCase();
  if(k>='1'&&k<='6')reveal(+k-1);else if(k==='x')strike();else if(k==='n')go(1);else if(k==='a')$('bAll').click()});
 // Fast Money
 let fmState={},timer=null;
-function renderFM(){const L=parse(texts[st.view]).slice(0,5);$('fmTitle').textContent=st.view;const S=fmState[st.view]=fmState[st.view]||{p1:[],p2:[],m1:[],m2:[]};const show=$('showAns').checked;
+function renderFM(){const L=parse(texts[fmKey()]).slice(0,5);$('fmTitle').textContent='Fast Money';const S=fmState[fmKey()]=fmState[fmKey()]||{p1:[],p2:[],m1:[],m2:[]};const show=$('showAns').checked;
  const opts=(Q,sel)=>`<option value="">Match…</option><option value="x"${sel==='x'?' selected':''}>Not on board · 0</option>`+Q.a.map((a,j)=>`<option value="${j}"${sel==String(j)?' selected':''}>${esc(a.t)} · ${a.p}</option>`).join('');
  const pts=(Q,m)=>m===''||m==null||m==='x'?(m==='x'?0:''):Q.a[m].p;
  $('fmtab').querySelector('tbody').innerHTML=L.map((Q,i)=>`<tr><td><b>${esc(Q.q)}</b>${show?`<div class="hostans">${Q.a.map(a=>esc(a.t)+' '+a.p).join(' · ')}</div>`:''}</td>
  <td class="p1"><input data-k="p1" data-i="${i}" value="${esc(S.p1[i]||'')}" placeholder="Answer" aria-label="Player 1 answer ${i+1}"><select data-k="m1" data-i="${i}" aria-label="Player 1 match ${i+1}">${opts(Q,S.m1[i])}</select></td><td class="pt">${pts(Q,S.m1[i])}</td>
  <td class="p2"><input data-k="p2" data-i="${i}" value="${esc(S.p2[i]||'')}" placeholder="Answer" aria-label="Player 2 answer ${i+1}"><select data-k="m2" data-i="${i}" aria-label="Player 2 match ${i+1}">${opts(Q,S.m2[i])}</select></td><td class="pt">${pts(Q,S.m2[i])}</td></tr>`).join('');
  let sum=0;L.forEach((Q,i)=>['m1','m2'].forEach(k=>{const m=S[k][i];if(m!==''&&m!=null&&m!=='x')sum+=Q.a[m].p}));$('fmsum').textContent=sum;$('fmtot').classList.toggle('win',sum>=200);$('fmwin').textContent=sum>=200?'· Winner!':''}
-$('fmtab').oninput=e=>{const d=e.target.dataset;if(!d.k)return;const S=fmState[st.view];S[d.k][d.i]=e.target.value;if(d.k[0]==='m'){if(e.target.value!==''&&e.target.value!=='x')ding();renderFM()}};
+$('fmtab').oninput=e=>{const d=e.target.dataset;if(!d.k)return;const S=fmState[fmKey()];S[d.k][d.i]=e.target.value;if(d.k[0]==='m'){if(e.target.value!==''&&e.target.value!=='x')ding();renderFM()}};
 $('showAns').onchange=renderFM;
 $('hideP1').onclick=e=>{const on=$('fm').classList.toggle('hide1');e.target.textContent=on?'Show player 1':'Hide player 1'};
 const runClock=s=>{clearInterval(timer);let t=s;$('clock').textContent=t;timer=setInterval(()=>{t--;$('clock').textContent=t;if(t===10||t===5)say(t+' seconds');if(t<=0){clearInterval(timer);buzz();say('Time is up')}},1000)};
 $('t20').onclick=()=>runClock(20);$('t25').onclick=()=>runClock(25);$('tStop').onclick=()=>clearInterval(timer);
+// Question bank
+const slotOf=q=>SLOTS.find(x=>picks[x.k]===q);
+function renderBank(){
+ $('lineup').querySelector('tbody').innerHTML=SLOTS.map(x=>{const q=findQ(picks[x.k]);return`<tr><td class="sl">${esc(x.l)}</td><td class="${q?'':'none'}">${q?esc(q.q):'Not picked yet'}</td><td>${q?`<button class="b-ghost" data-clear="${x.k}" aria-label="Clear ${esc(x.l)}">Clear</button>`:''}</td></tr>`}).join('');
+ $('fmpick').innerHTML='<b>Fast Money set:</b>'+['Fast Money 1','Fast Money 2'].map(k=>`<label><input type="radio" name="fmset" value="${k}"${fmSet===k?' checked':''}> ${k}</label>`).join('');
+ $('banklist').innerHTML=THEMES.map(k=>`<h3>${esc(k)}</h3>`+parse(texts[k]).map(Q=>{const cur=slotOf(Q.q);return`<div class="brow${cur?' used':''}"><div><b>${esc(Q.q)}</b><small>Top answer: ${esc(Q.a[0]?Q.a[0].t:'')} · ${Q.a.length} answers</small></div><select data-q="${esc(Q.q)}" aria-label="Slot for: ${esc(Q.q)}"><option value="">Not used</option>${SLOTS.map(x=>{const other=picks[x.k]&&picks[x.k]!==Q.q&&findQ(picks[x.k]);return`<option value="${x.k}"${cur&&cur.k===x.k?' selected':''}>${esc(x.l)}${other?' · replaces current':''}</option>`}).join('')}</select></div>`}).join('')).join('')}
+const bkFlash=m=>{$('bkmsg').textContent=m;setTimeout(()=>$('bkmsg').textContent='',3000)};
+$('banklist').onchange=e=>{const el=e.target;if(!el.dataset.q)return;const q=el.dataset.q;SLOTS.forEach(x=>{if(picks[x.k]===q)delete picks[x.k]});if(el.value)picks[el.value]=q;persist();renderBank();say(el.value?`Set as ${SLOTS.find(x=>x.k===el.value).l}`:'Removed from the game')};
+$('lineup').onclick=e=>{const b=e.target.closest('[data-clear]');if(b){delete picks[b.dataset.clear];persist();renderBank()}};
+$('fmpick').onchange=e=>{if(e.target.name==='fmset'){fmSet=e.target.value;persist()}};
+let clrArm=0;$('bkClear').onclick=e=>{if(Date.now()-clrArm>3000){clrArm=Date.now();e.target.textContent='Tap again to clear';setTimeout(()=>e.target.textContent='Clear all picks',3000);return}picks={};clrArm=0;e.target.textContent='Clear all picks';persist();renderBank();bkFlash('All picks cleared')};
+$('bkCopy').onclick=()=>{const t=JSON.stringify({picks,fmSet});$('bkTxt').value=t;$('bkTxt').closest('details').open=true;try{navigator.clipboard.writeText(t).then(()=>bkFlash('Copied. Paste it on the other computer.'),()=>bkFlash('Select the text below and copy it'))}catch(e){bkFlash('Select the text below and copy it')}};
+$('bkApply').onclick=()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o.picks!=='object')throw 0;picks={};SLOTS.forEach(x=>{if(typeof o.picks[x.k]==='string')picks[x.k]=o.picks[x.k]});if(o.fmSet==='Fast Money 1'||o.fmSet==='Fast Money 2')fmSet=o.fmSet;persist();renderBank();bkFlash('Picks applied')}catch(e){bkFlash('That text didn\'t work. Copy it again and paste the whole thing.')}};
 // Editor
-let edSet='Island Christmas';
+let edSet='Christmas Classics';
 function renderEd(){$('edsets').innerHTML=Object.keys(DEF).map(k=>`<button class="b-ghost" data-s="${esc(k)}" aria-pressed="${k===edSet}" style="${k===edSet?'border-color:var(--sea);border-width:3px':''}">${esc(k)}</button>`).join('');$('edtxt').value=texts[edSet];$('edmsg').textContent=''}
 $('edsets').onclick=e=>{const b=e.target.closest('button');if(b){edSet=b.dataset.s;renderEd()}};
 const flash=m=>{$('edmsg').textContent=m;setTimeout(()=>$('edmsg').textContent='',2500)};
